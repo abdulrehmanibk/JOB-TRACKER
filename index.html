@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css"></style>
+
+</head>
+<body>
+    <header class="site">
+        <div class="site-top">
+          <div class="brand">
+            <span class="mark">L</span>
+            <div>
+              <h1>Ledger</h1>
+              <span class="tagline">JOB SEARCH &amp; APPLICATION TRACKER</span>
+            </div>
+          </div>
+          <nav class="tabs" role="tablist" aria-label="Views">
+            <button type="button" id="tab-search" class="active" role="tab" >Search jobs</button>
+            <button type="button" id="tab-tracker" role="tab" >My applications <span class="count mono" id="tracker-count">0</span></button>
+          </nav>
+        </div>
+    </header>
+
+    <div class="wrap">
+        <!--  -->
+        <div class="view-search" id="view-search" >
+
+
+            <div class="search-row">
+                <div class="search-field" id="search-field-wrap">
+                    🔍 
+                <input type="text" id="search-input" placeholder="Search by title, company, or keyword…" aria-label="Search jobs">
+                <button type="button" class="clear-x" id="search-clear" aria-label="Clear search">&times;</button>
+                </div>
+                <button type="button" class="btn secondary filters-mobile-toggle" id="filters-toggle">
+                <span>Filters</span>
+                </button>
+            </div>
+
+
+        <!--  -->
+            <div class="layout">
+                <aside class="filters filters-collapsed" id="filters-panel">
+                  <div class="filters-head">
+                    <span class="eyebrow">Narrow it down</span>
+                    <button type="button" class="clear-filters" id="clear-filters">Clear all</button>
+                  </div>
+        
+                  <div class="filter-group">
+                    <label for="f-location">Location</label>
+                    <select id="f-location"><option value="Any location">Any location</option></select>
+                  </div>
+                  <div class="filter-group">
+                    <label for="f-type">Job type</label>
+                    <select id="f-type">
+                      <option value="Any type">Any type</option>
+                      <option value="Full-time">Full-time</option>
+                      <option value="Part-time">Part-time</option>
+                      <option value="Contract">Contract</option>
+                      <option value="Internship">Internship</option>
+                    </select>
+                  </div>
+                  <div class="filter-group">
+                    <label for="f-experience">Experience</label>
+                    <select id="f-experience">
+                      <option value="Any level">Any level</option>
+                      <option value="Entry">Entry</option>
+                      <option value="Mid">Mid</option>
+                      <option value="Senior">Senior</option>
+                      <option value="Lead">Lead</option>
+                    </select>
+                  </div>
+                  <div class="filter-group">
+                    <label for="f-salary">Minimum salary</label>
+                    <select id="f-salary">
+                      <option value="No minimum">No minimum</option>
+                      <option value="60000">$60,000+</option>
+                      <option value="90000">$90,000+</option>
+                      <option value="120000">$120,000+</option>
+                      <option value="160000">$160,000+</option>
+                      <option value="200000">$200,000+</option>
+                    </select>
+                  </div>
+                </aside>
+                
+            </div>
+
+        <!--  -->
+            <div class="jobs-data">
+                <div class="results-meta">
+                  <span><strong id="results-count">0</strong> openings on file</span>
+                </div>
+                
+                <div class="job-grid" id="job-grid" aria-live="polite">
+
+                </div>
+                
+                <div class="load-more-row" id="load-more-row">
+                  <button type="button" class="btn secondary" id="load-more-btn">Load more openings</button>
+                </div>
+            </div>
+        </div>
+        <!--  -->
+        <div id="view-tracker" hidden>
+            <div class="tracker-tabs" id="tracker-tabs">
+              <button type="button" class="active" data-status="all"><span class="dot"></span>All</button>
+              <button type="button" data-status="saved"><span class="dot" style="background:var(--ink-soft)"></span>Saved</button>
+              <button type="button" data-status="Applied"><span class="dot" style="background:var(--applied)"></span>Applied</button>
+              <button type="button" data-status="Interview"><span class="dot" style="background:var(--interview)"></span>Interview</button>
+              <button type="button" data-status="Offer"><span class="dot" style="background:var(--offer)"></span>Offer</button>
+              <button type="button" data-status="Rejected"><span class="dot" style="background:var(--rejected)"></span>Rejected</button>
+            </div>
+            <div class="tracker-list" id="tracker-list"></div>
+        </div>            
+    </div>
+
+    <div class="backdrop" id="backdrop" hidden>
+      <div class="modal" id="modal">
+        
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
