@@ -3,10 +3,11 @@ const jobs = [
     id: '1',
     title: "Full Stack Developer",
     company: "Meridian Analytics",
-    location: "Toronto, ON",
+    location: "Islamabad",
     type: "Full-time",
     level: "Mid",
-    salary: "$79,000–$136,000 / yr",
+    salaryMin: "79000",
+    salaryMax: "136000",
     skills: ["TypeScript", "Java", "Python"],
     posted: "Posted today",
   },
@@ -14,10 +15,11 @@ const jobs = [
     id: '2',
     title: "Frontend Developer",
     company: "NovaTech Solutions",
-    location: "Vancouver, BC",
+    location: "Saudi Arabia",
     type: "Full-time",
     level: "Mid",
-    salary: "$75,000–$125,000 / yr",
+    salaryMin: "75000",
+    salaryMax: "125000",
     skills: ["React", "TypeScript", "CSS"],
     posted: "Posted today",
   },
@@ -25,10 +27,11 @@ const jobs = [
     id: '3',
     title: "Backend Developer",
     company: "CloudCore Inc.",
-    location: "Toronto, ON",
+    location: "Lahore",
     type: "Full-time",
     level: "Senior",
-    salary: "$95,000–$145,000 / yr",
+    salaryMin: "95000",
+    salaryMax: "145000",
     skills: ["Node.js", "Python", "MongoDB"],
     posted: "Posted 1 day ago",
   },
@@ -36,10 +39,11 @@ const jobs = [
     id: '4',
     title: "Software Engineer",
     company: "Vertex Labs",
-    location: "Ottawa, ON",
+    location: "Rawalpindi",
     type: "Full-time",
     level: "Mid",
-    salary: "$82,000–$130,000 / yr",
+    salaryMin: "82000",
+    salaryMax: "130000",
     skills: ["Java", "Spring", "SQL"],
     posted: "Posted 2 days ago",
   },
@@ -47,10 +51,11 @@ const jobs = [
     id: '5',
     title: "React Developer",
     company: "Bright Digital",
-    location: "Montreal, QC",
+    location: "Karachi",
     type: "Full-time",
     level: "Junior",
-    salary: "$65,000–$95,000 / yr",
+    salaryMin: "65000",
+    salaryMax: "95000",
     skills: ["React", "JavaScript", "Redux"],
     posted: "Posted 2 days ago",
   },
@@ -58,10 +63,11 @@ const jobs = [
     id: '6',
     title: "DevOps Engineer",
     company: "Skyline Systems",
-    location: "Calgary, AB",
+    location: "Riyadh",
     type: "Full-time",
     level: "Senior",
-    salary: "$100,000–$150,000 / yr",
+    salaryMin: "100000",
+    salaryMax: "150000",
     skills: ["AWS", "Docker", "Kubernetes"],
     posted: "Posted 3 days ago",
   },
@@ -69,10 +75,11 @@ const jobs = [
     id: '7',
     title: "Mobile App Developer",
     company: "PixelWorks",
-    location: "Toronto, ON",
+    location: "Rawalpindi",
     type: "Full-time",
     level: "Mid",
-    salary: "$78,000–$120,000 / yr",
+    salaryMin: "78000",
+    salaryMax: "120000",
     skills: ["React Native", "JavaScript", "Firebase"],
     posted: "Posted 3 days ago",
   },
@@ -80,10 +87,11 @@ const jobs = [
     id: '8',
     title: "Python Developer",
     company: "DataSphere",
-    location: "Waterloo, ON",
+    location: "Multan",
     type: "Full-time",
     level: "Mid",
-    salary: "$80,000–$128,000 / yr",
+    salaryMin: "80000",
+    salaryMax: "128000",
     skills: ["Python", "Django", "PostgreSQL"],
     posted: "Posted 4 days ago",
   },
@@ -91,10 +99,11 @@ const jobs = [
     id: '9',
     title: "UI Developer",
     company: "Creative Stack",
-    location: "Vancouver, BC",
+    location: "Qatar",
     type: "Full-time",
     level: "Junior",
-    salary: "$60,000–$90,000 / yr",
+    salaryMin: "60000",
+    salaryMax: "90000",
     skills: ["HTML", "CSS", "JavaScript"],
     posted: "Posted 4 days ago",
   },
@@ -102,10 +111,11 @@ const jobs = [
     id: '10',
     title: "Software Developer",
     company: "TechBridge Corp.",
-    location: "Edmonton, AB",
+    location: "Faisalabad",
     type: "Full-time",
     level: "Mid",
-    salary: "$72,000–$115,000 / yr",
+    salaryMin: "72000",
+    salaryMax: "115000",
     skills: ["C++", "Python", "Git"],
     posted: "Posted 5 days ago",
   },
@@ -113,10 +123,11 @@ const jobs = [
     id: '11',
     title: "Cloud Engineer",
     company: "NextWave Technologies",
-    location: "Toronto, ON",
+    location: "Faisalabad",
     type: "Full-time",
     level: "Senior",
-    salary: "$105,000–$155,000 / yr",
+    salaryMin: "105000",
+    salaryMax: "155000",
     skills: ["AWS", "Terraform", "Docker"],
     posted: "Posted 5 days ago",
   },
@@ -124,11 +135,12 @@ const jobs = [
     id: '12',
     title: "JavaScript Developer",
     company: "CodeCraft Inc.",
-    location: "Mississauga, ON",
+    location: "Karachi",
     type: "Contract",
     level: "Mid",
-    salary: "$70–$90 / hr",
-    skills: ["JavaScript", "React", "Node.js"],
+    salaryMin: "70000",
+    salaryMax: "90000",
+    skills: ["React", "Node"],
     posted: "Posted 6 days ago",
   },
 ];
@@ -211,12 +223,14 @@ function switchView(view) {
   if (isSearch) {
     tab_search.classList.add("active");
     tab_tracker.classList.remove("active");
+    currentTab = "search";
   }
   else{
     
     showTrackerList();
     tab_search.classList.remove("active");
     tab_tracker.classList.add("active");
+    currentTab = "tracker";
   }
 }
 function applicationCountFn() {
@@ -251,15 +265,21 @@ function getJobs() {
         (job.skills.some((skill) =>
           skill.toLowerCase().includes(search_input.value.toLowerCase()))
         )
- ) &&
+      ) &&
          (
-         
+        
           (job_location_filter.value === "Any location" ||
             job.location === job_location_filter.value) &&
           (job_type_filter.value === "Any type" ||
             job.type === job_type_filter.value) &&
           (job_salary_filter.value === "No minimum" ||
-            job.salary === job_salary_filter.value) &&
+            (job.salaryMin <=
+             job_salary_filter.value
+            &&
+            job.salaryMax >=
+             job_salary_filter.value
+            )
+            ) &&
           (job_experience_filter.value === "Any level" ||
             job.level === job_experience_filter.value))
       )
@@ -298,12 +318,16 @@ function getJobs() {
   
         <div class="card-meta">
           <span class="chip">${job.location}</span>
+          - 
           <span class="chip type">${job.type}</span>
+          - 
           <span class="chip">${job.level}</span>
         </div>
   
         <div class="salary mono">
-          ${job.salary}
+          $${job.salaryMin}-
+          $${job.salaryMax}
+          / yr
         </div>
   
         <div class="tag-row">
@@ -455,7 +479,12 @@ function viewJobDetails(job) {
   modalEl.querySelector('[data-action="save"]').addEventListener("click",() => {
       
       if (!(saved.includes(job.id))) saved.push(job.id)
-        else  saved = saved.filter(id => id !== job.id)
+        else{
+          saved = saved.filter(id => id !== job.id);
+          if (currentTab === "tracker") {
+            closeModal();
+          }
+        }
 
       storeSaved();
       getJobs();
@@ -494,33 +523,45 @@ function showApplyForm(job) {
         <button type="button" class="modal-close" aria-label="Close">&times;</button>
       </div>
       <div class="modal-body">
-        <form id="apply-form" novalidate>
+        <form id="apply-form">
           <div class="form-field" data-field="name">
             <label for="af-name">Full name</label>
-            <input type="text" id="af-name" autocomplete="name">
+            <input type="text" id="af-name" autocomplete="name" 
+              minlength="3"
+              maxlength="15"
+              required
+            >
             <div class="field-error">Enter your full name.</div>
           </div>
           <div class="form-field" data-field="email">
             <label for="af-email">Email address</label>
-            <input type="email" id="af-email" autocomplete="email">
+            <input type="email" id="af-email" autocomplete="email"
+              required
+            >
             <div class="field-error">Enter a valid email address.</div>
           </div>
           <div class="form-field" data-field="resume">
             <label for="af-resume">Resume or portfolio link (optional)</label>
-            <input type="text" id="af-resume" placeholder="https://…" autocomplete="url">
+            <input type="text" id="af-resume" placeholder="https://…" autocomplete="url"
+              required
+            >
             <div class="field-error">That doesn't look like a valid link — include https://</div>
           </div>
           <div class="form-field" data-field="note">
             <label for="af-note">Note to the hiring team</label>
-            <textarea id="af-note" placeholder="A few sentences on why this role is a fit…"></textarea>
+            <textarea id="af-note" placeholder="A few sentences on why this role is a fit…"
+              minlength="20"
+              maxlength="70"
+              required
+            ></textarea>
             <div class="field-error">Say a little more — at least 20 characters.</div>
           </div>
-          <p class="form-hint">This stays on your device — nothing is sent anywhere. It only updates your tracker.</p>
-        </form>
-      </div>
-      <div class="modal-foot">
+          <p class="form-hint">It also updates your other tabs.</p>
+          </form>
+          </div>
+          <div class="modal-foot">
+        <button type="button" class="btn" data-action="submit-apply" type="submit" form="apply-form">Submit application</button>
         <button type="button" class="btn secondary" data-action="cancel">Cancel</button>
-        <button type="button" class="btn" data-action="submit-apply">Submit application</button>
       </div>
     `;
   modalEl.querySelector(".modal-close").addEventListener("click", closeModal);
@@ -529,39 +570,25 @@ function showApplyForm(job) {
     .addEventListener("click", closeModal);
   modalEl
     .querySelector('[data-action="submit-apply"]')
-    .addEventListener("click", () => submitApplyForm(job));
+    .addEventListener("click", () => {
+      const form = modalEl.querySelector("form");
+
+      if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+      }
+
+      submitApplyForm(job)
+  });
+    
 }
 
 function submitApplyForm(job) {
-
-  const nameField = modalEl.querySelector('[data-field="name"]');
-  const emailField = modalEl.querySelector('[data-field="email"]');
-  const resumeField = modalEl.querySelector('[data-field="resume"]');
-  const noteField = modalEl.querySelector('[data-field="note"]');
 
   const name = document.getElementById("af-name").value.trim();
   const email = document.getElementById("af-email").value.trim();
   const resume = document.getElementById("af-resume").value.trim();
   const note = document.getElementById("af-note").value.trim();
-
-  // const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  // const resumeOk = resume === "" || /^https?:\/\/.+\..+/.test(resume);
-  // const nameOk = name.length >= 2;
-  // const noteOk = note.length >= 20;
-
-  // let allValid = true;
-  // allValid = validateField(nameField, nameOk) && allValid;
-  // allValid = validateField(emailField, emailOk) && allValid;
-  // allValid = validateField(resumeField, resumeOk) && allValid;
-  // allValid = validateField(noteField, noteOk) && allValid;
-
-  // if (!allValid) {
-  //   const firstInvalid = modalEl.querySelector(
-  //     ".form-field.invalid input, .form-field.invalid textarea"
-  //   );
-  //   if (firstInvalid) firstInvalid.focus();
-  //   return;
-  // }
 
   applications[job.id] = {
     status: "Applied",
@@ -655,6 +682,8 @@ function viewSubmitedJob(job) {
 }
 // + tracker list section +
 function showTrackerList(){
+  console.log("");
+  
   let entries = [];
   
   const list = document.getElementById("tracker-list");
@@ -671,7 +700,7 @@ function showTrackerList(){
     }
   
     if (appliedIds.includes(id)) {
-      status.push(applications[id].status); // e.g., "applied", "interviewing", etc.
+      status.push(applications[id].status);
     }
   
     return { id, status };
@@ -770,10 +799,29 @@ view_tracker.querySelector("#tracker-tabs").addEventListener("click", (e) => {
   showTrackerList();
 });
 
-// =======
+// ======= init
 applicationCountFn();
 if (currentTab === "search") {
   getJobs();
 }else{
   showTrackerList();
 }
+
+// track and changes, across differnt tabs 
+window.addEventListener("storage", (event) => {
+  if (event.key === "saved") {
+    console.log("storage saved changes");
+    
+    saved = loadSaved();
+    if (currentTab === "tracker") showTrackerList();
+    else getJobs();
+  }
+  if(event.key === "applications"){
+    
+    applications = loadApplications();
+    console.log("storage applications changes");
+    applicationCountFn();
+    if (currentTab === "tracker") showTrackerList();
+    else getJobs();
+  }
+});
