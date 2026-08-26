@@ -182,7 +182,7 @@ function loadSaved() {
     
     return (JSON.parse(localStorage.getItem('saved')) || []);
   } catch (e) {
-    // console.log("Error loadSaved runs");
+    console.log("Error loadSaved runs");
     return ;
   }
 }
@@ -190,7 +190,7 @@ function loadApplications() {
   try {
     return JSON.parse(localStorage.getItem('applications')) || {};
   } catch (e) {
-    // console.log("Error loadAppl.. runs");
+    console.log("Error loadAppl.. runs");
     return {};
   }
 }
@@ -361,13 +361,12 @@ job_grid.addEventListener("click", function(e) {
   const btn = e.target.closest("[data-action='save']");
       if (btn) {
         const jobId = btn.dataset.id;
-          console.log("savedJOb function",jobId);
+          
         if (!saved.includes(jobId)) saved.push(jobId);
         else saved = saved.filter((id) => id !== jobId);
         
         storeSaved();
         getJobs();
-        // if (currentTab === "tracker") showTrackerList();
       }
 });
 
@@ -389,6 +388,16 @@ job_salary_filter.addEventListener("change", (e) => {
   getJobs();
 });
 
+const clear_filters = document.getElementById("clear-filters");
+clear_filters.addEventListener("click", function (){
+  
+  job_type_filter.value = "Any type";
+  job_location_filter.value = "Any location";
+  job_experience_filter.value = "Any level";
+  job_salary_filter.value = "No minimum";
+  getJobs();
+});
+
 // load more jobs
 load_more_btn.addEventListener("click", () => {
   if (currentJLastJobIndex < jobs.length) {
@@ -404,7 +413,6 @@ function openModal(modalType, jobid) {
   if (modalType === "apply") showApplyForm(job);
   else if (modalType === "view") viewJobDetails(job);
   else if(modalType === "appliedJob") viewSubmitedJob(job);
-  console.log("openModal clicked");
 
   backdrop.hidden = false;
 }
@@ -682,7 +690,6 @@ function viewSubmitedJob(job) {
 }
 // + tracker list section +
 function showTrackerList(){
-  console.log("");
   
   let entries = [];
   
@@ -810,7 +817,6 @@ if (currentTab === "search") {
 // track and changes, across differnt tabs 
 window.addEventListener("storage", (event) => {
   if (event.key === "saved") {
-    console.log("storage saved changes");
     
     saved = loadSaved();
     if (currentTab === "tracker") showTrackerList();
@@ -819,7 +825,6 @@ window.addEventListener("storage", (event) => {
   if(event.key === "applications"){
     
     applications = loadApplications();
-    console.log("storage applications changes");
     applicationCountFn();
     if (currentTab === "tracker") showTrackerList();
     else getJobs();
